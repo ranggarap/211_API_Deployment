@@ -1,7 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
-const connectDatabase = require('./config/db');
+const connectDatabase = require('./db');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -33,7 +33,27 @@ app.use(async (req, res, next) => {
     }
 });
 
+app.get("/", (req, res) => {
+    res.json({
+        status: "ok",
+        message: "211 API is running",
+        endpoints: {
+            register: "POST /api/register",
+            login: "POST /api/login",
+            getAllKomik: "GET /api/komik",
+            getKomikById: "GET /api/komik/:id",
+            createKomik: "POST /api/komik (butuh token)",
+            updateKomik: "PUT /api/komik/:id (butuh token)",
+            deleteKomik: "DELETE /api/komik/:id (butuh token)"
+        }
+    });
+});
+
 app.use("/api", require("./routes/api"));
+
+app.use((req, res) => {
+    res.status(404).json({ error: "Route not found" });
+});
 
 if (require.main === module) {
     databasePromise = connectDatabase();

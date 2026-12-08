@@ -1,18 +1,13 @@
-const db = require('../models');
+const db = require('./models');
 
 async function connectToDatabase() {
-    try {
-        await db.sequelize.authenticate();
-        console.log(' Database Connection established successfully.');
+    await db.sequelize.authenticate();
+    console.log('Database connection established successfully.');
 
-        await db.sequelize.sync({ alter: true });
-        console.log('Database synchronized');
-
-    } catch (error) {
-        console.error('Database connection failed:', error.message);    
-        process.exit(1);
-    }
-
+    // Jangan pakai alter: true di production (berisiko & lambat di cold start).
+    const syncOptions = process.env.NODE_ENV === 'production' ? {} : { alter: true };
+    await db.sequelize.sync(syncOptions);
+    console.log('Database synchronized');
 }
 
 module.exports = connectToDatabase;
