@@ -13,7 +13,16 @@ const pg = require('pg');
 let sequelize;
 
 if (config.use_env_variable) {
-  const connectionUrl = process.env[config.use_env_variable];
+  const connectionUrl =
+    process.env[config.use_env_variable] ||
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL;
+
+  if (!connectionUrl) {
+    throw new Error(
+      `Environment variable ${config.use_env_variable} (atau DATABASE_URL) belum di-set.`
+    );
+  }
 
   const url = new URL(connectionUrl);
 

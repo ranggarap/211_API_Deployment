@@ -1,5 +1,5 @@
 const db = require('../models');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 const User = db.User;
@@ -27,6 +27,8 @@ async function register(req, res) {
 
         return res.status(201).json({
             message: 'Registrasi berhasil',
+            id: newUser.id,
+            email: newUser.email,
             data: {
                 id: newUser.id,
                 email: newUser.email
