@@ -1,20 +1,19 @@
 module.exports = (sequelize, DataTypes) => {
-    const user = sequelize.define("User", {
+    const User = sequelize.define("User", {
         id: {
             type: DataTypes.INTEGER,
+            autoIncrement: true,
             primaryKey: true,
-            autoIncrement: true
         },
         email: {
             type: DataTypes.STRING,
             allowNull: false,
-            unique: true
+            unique: true,
         },
         password: {
             type: DataTypes.STRING,
-            allowNull: false
-        }
+            allowNull: false,
+        },
     });
-
-    return user;
-};
+    return User;
+}
