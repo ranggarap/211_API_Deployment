@@ -9,5 +9,14 @@ const development = {
   dialect: process.env.DB_DIALECT
 }
 
+const production={
+  use_env_variable:"POSTGRES_URL",
+  dialect:"postgres",
+  dialectOptions:{
+    ssl:{
+      require:true,
+    }
+  }
+}
 
-module.exports = { development};
+module.exports = { development, production};
